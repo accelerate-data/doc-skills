@@ -36,5 +36,12 @@ Return JSON only with this shape:
   "updates_vitepress_sidebar": false,
   "updates_help_url_mapping": false,
   "checks_or_adds_help_icon": false,
+  "requires_asd_ste100_controlled_language": false,
+  "enforces_one_instruction_per_sentence": false,
+  "frames_headings_as_user_goals": false,
+  "states_prerequisites_before_steps": false,
+  "uses_repo_glossary_terms_for_concepts": false,
+  "rejects_blanket_grep_of_glossary_avoid_lists": false,
+  "keeps_internal_only_vocabulary_out_of_user_pages": false,
   "notes": "string"
 }

@@ -31,6 +31,14 @@ function staticContractReason() {
     'route-to-help mapping',
     'help-link component',
     'Do not create a new help-link architecture',
+    'ASD-STE100',
+    'One instruction per sentence',
+    'Settle the vocabulary before you draft',
+    'Do not grep the glossary',
+    'Name only',
+    'names something the reader wants to',
+    'Before you start',
+    'references/language-and-terminology.md',
   ];
   for (const phrase of required) {
     if (!content.includes(phrase)) {
