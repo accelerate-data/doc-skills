@@ -39,13 +39,13 @@ clauses still fails the one-instruction rule.
 Over the limit, split on the joint. Do not compress by deleting the words that
 carry the meaning:
 
-> ✗ Before you save a different type, an inline notice states that Vibedata does
+> ✗ Before you save a different type, an inline notice states that the app does
 > not copy secret values to the new store, that every Intent inherits the binding
-> as soon as it is saved, and that any session already running against the old
+> as soon as it is saved, and that any work already running against the old
 > configuration must restart. *(55 words, three facts)*
 
 > ✓ A notice appears before you save a different type. It states three things.
-> Vibedata does not copy secret values to the new store. Every Intent inherits
+> The app does not copy secret values to the new store. Every Intent inherits
 > the new binding as soon as you save. Work already running against the old
 > configuration must restart. *(5 sentences, max 14 words)*
 
@@ -61,9 +61,9 @@ carry the meaning:
 
 | ✗ | ✓ |
 |---|---|
-| The branch will be created | Studio creates the branch |
+| The branch will be created | The app creates the branch |
 | The secrets are read by the job | The job reads the secrets |
-| An error is shown | Studio shows an error |
+| An error is shown | The app shows an error |
 
 Passive is permitted only where the actor is genuinely unknown or irrelevant to
 the reader, and naming it would add a concept the page does not otherwise need.
@@ -223,7 +223,7 @@ Two standing rules:
 - Never hand-edit between generated markers. Change the generator's input and
   re-run it.
 
-In Vibedata Studio these live in `tests/structural/` as `user-guide-ui-strings`,
-`user-guide-stable-anchors`, `user-guide-preview-flags`,
-`user-guide-roles-parity`, `help-keys-coverage`, and the `docs-*-drift` tests.
-Other repos will name them differently or not have them.
+As one worked example, a repo may hold these as structural tests named for what
+they pin: quoted UI strings, stable anchors, preview flags, role parity, help-key
+coverage, and generated-docs drift. Find the equivalents in the repo you are in;
+many repos have none.

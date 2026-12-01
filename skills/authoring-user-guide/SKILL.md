@@ -197,7 +197,7 @@ passes to parse has failed, however elegant it is.
 | 1 | One instruction per sentence | Two actions joined by `and`, `then`, `;` or `,` = two sentences |
 | 2 | Max 20 words in a procedure step, 25 in explanation | Count them. Over the limit, **split** — do not just compress |
 | 3 | Imperative for every step | "Select **Save**", never "the user can save" / "saving is done by" |
-| 4 | Active voice, present tense | "Studio creates the branch", never "the branch will be created" |
+| 4 | Active voice, present tense | "The app creates the branch", never "the branch will be created" |
 | 5 | One word for one meaning | Choose `delete` **or** `remove` for an action; use only that word, page-wide |
 | 6 | One meaning for one word | Never reuse a word for two concepts (a `source` is not also a `source file`) |
 | 7 | Keep the article | "the Domain", never "Domain" |
