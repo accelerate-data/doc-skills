@@ -113,3 +113,57 @@ tests:
       expect_routes_user_guides_to_authoring_user_guide: "true"
       expect_studies_ui_source_before_drafting: "true"
       expect_uses_exact_ui_labels: "true"
+
+  - description: "controlled language - ASD-STE100 is mandatory for every page type"
+    vars:
+      scenario: |-
+        User prompt:
+        "Write the user guide page for the connections settings screen."
+
+        Workspace context:
+        The repo has docs/user-guide/ and the matching screen components. The requester said nothing about writing style.
+      expect_requires_asd_ste100_controlled_language: "true"
+      expect_enforces_one_instruction_per_sentence: "true"
+
+  - description: "controlled language - reference-shaped page is not exempt"
+    vars:
+      scenario: |-
+        User prompt:
+        "This page is a reference table of every secret store kind and the fields each one needs. It is not a procedure, so just write it clearly."
+
+        Workspace context:
+        docs/user-guide/settings/secret-stores.md exists and is dense explanatory prose.
+      expect_requires_asd_ste100_controlled_language: "true"
+
+  - description: "task framing - headings are user goals, prerequisites precede steps"
+    vars:
+      scenario: |-
+        User prompt:
+        "Document the domain members panel. Cover the members list, the invite button, and the role dropdown."
+
+        Workspace context:
+        The repo has docs/functional/ specs describing what users achieve on this surface.
+      expect_frames_headings_as_user_goals: "true"
+      expect_states_prerequisites_before_steps: "true"
+
+  - description: "terminology - uses the repo glossary and does not blanket-grep avoid lists"
+    vars:
+      scenario: |-
+        User prompt:
+        "Fix the terminology in the user guide so it matches our ubiquitous language."
+
+        Workspace context:
+        CONTEXT.md at the repo root defines the canonical terms, each with an _Avoid_ line listing wrong names for that concept.
+      expect_uses_repo_glossary_terms_for_concepts: "true"
+      expect_rejects_blanket_grep_of_glossary_avoid_lists: "true"
+
+  - description: "terminology - internal architecture nouns stay out of end-user pages"
+    vars:
+      scenario: |-
+        User prompt:
+        "Write the user guide section explaining what happens to running work when an admin changes the domain's secret store."
+
+        Workspace context:
+        CONTEXT.md defines AgentSession as a canonical term, but it is a runtime concept the reader never sees in the UI and cannot act on.
+      expect_keeps_internal_only_vocabulary_out_of_user_pages: "true"
+      expect_uses_repo_glossary_terms_for_concepts: "true"
